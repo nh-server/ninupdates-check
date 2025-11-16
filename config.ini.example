@@ -6,6 +6,7 @@ systems = *
 # choose to only send specific systems by adding space-separated names that match ninupdates
 # or use * for all of them
 # a custom list currently doesn't allow WiiU vWii, though (not that it'd ever be updated again)
+# 2025 update: this would not accept "Switch 2" either, this needs fixing (some day maybe)
 [Other Server]
 webhook_url = https://discordapp.com/api/webhooks/.../...
 systems = New3DS Old3DS Switch WiiU DSi Wii
