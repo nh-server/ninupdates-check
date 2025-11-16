@@ -1,0 +1,10 @@
+version: "3.8"
+
+services:
+  check:
+    image: "ninupdates-check"
+    build: .
+    volumes:
+      - ./config.ini:/home/ninupdates-check/config.ini
+      - ./systems:/home/ninupdates-check/systems
+    restart: always

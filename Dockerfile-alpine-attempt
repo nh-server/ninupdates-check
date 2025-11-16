@@ -1,0 +1,16 @@
+# tzlocal prints a warning about timezones and defaulting to UTC. This may not be an issue but meh.
+
+FROM python:3.9-alpine
+
+ENV PYTHONUNBUFFERED=1
+ENV HOME /home/ninupdates-check
+
+RUN addgroup -g 2547 ninupdates-check && adduser -u 2547 -h $HOME -D -G ninupdates-check ninupdates-check
+
+CMD ["python3", "ninupdates-check.py"]
+
+RUN pip install --no-cache-dir apscheduler==3.6.3 feedparser==6.0.2 requests==2.25.0
+
+WORKDIR $HOME
+USER ninupdates-check
+COPY . .
